@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #FFFFFF;
+  --color-surface: #CCFF00; /* Neon Lime */
+  --color-foreground: #000000;
+  --color-foreground-muted: #555555; /* Dark Gray */
+  --color-border: #000000;
+  --color-accent: #FF00FF; /* Hot Pink */
+  --color-accent-secondary: #FF4500; /* Neon Orange */
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-anton), ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif; /* Replaced serif with grotesque */
+  
+  --animate-marquee: marquee 15s linear infinite;
+  --animate-marquee-reverse: marquee-reverse 15s linear infinite;
+
+  @keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+  }
+  
+  @keyframes marquee-reverse {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0%); }
+  }
+}
+
+@layer base {
+  :root {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    /* Brutalist grid background */
+    background-image: radial-gradient(#000000 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  
+  * {
+    border-color: var(--color-border);
+  }
+}
